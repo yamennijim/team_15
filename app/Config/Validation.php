@@ -41,4 +41,23 @@ class Validation extends BaseConfig
     // --------------------------------------------------------------------
     // Rules
     // --------------------------------------------------------------------
+    public $spalte = [
+        'spalte'        => 'required',
+        'beschreibung'  => 'required',
+        'sortid'        => 'required|integer',
+    ];
+
+    public $spalte_errors = [
+        'spalte' => [
+            'required' => 'Bitte eine Spaltenbezeichnung eingeben.',
+        ],
+        'beschreibung' => [
+            'required' => 'Bitte eine Spaltenbeschreibung eingeben.',
+        ],
+        'sortid' => [
+            'required' => 'Bitte eine Sort-ID angeben.',
+            'integer'  => 'Die Sort-ID muss eine Zahl sein.',
+        ],
+    ];
+
 }

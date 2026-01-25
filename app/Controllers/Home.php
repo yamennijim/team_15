@@ -4,8 +4,29 @@ namespace App\Controllers;
 
 class Home extends BaseController
 {
-    public function index(): string
+    public function getIndex()
     {
-        return view('welcome_message');
+        $page = $this->request->getGet('page') ?? 'tasks';
+
+        switch ($page) {
+            case 'spalten':
+                $bodyView = 'spalten';
+                break;
+            case 'spaltenErstellen':
+                $bodyView = 'spalten_form';
+                break;
+            case 'boards':
+                $bodyView = 'boards';
+                break;
+            case 'tasks':
+            default:
+                $bodyView = 'startseite';
+        }
+
+        echo view('templates/header');
+        echo view('templates/menu');
+        echo view($bodyView);
+        echo view('templates/footer');
     }
 }
+
