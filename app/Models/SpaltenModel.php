@@ -21,8 +21,13 @@ class SpaltenModel extends Model
 
     public function getSpalten()
     {
-        return $this->where('geloescht', 0)
-            ->orderBy('sortid', 'ASC')
+        return $this->select('
+            spalten.*,
+            boards.board AS boardname
+        ')
+            ->join('boards', 'boards.id = spalten.boardsid', 'left')
+            ->where('spalten.geloescht', 0)
+            ->orderBy('spalten.sortid', 'ASC')
             ->findAll();
     }
 
@@ -35,4 +40,5 @@ class SpaltenModel extends Model
     {
         return $this->update($id, ['geloescht' => 1]);
     }
+
 }

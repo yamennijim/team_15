@@ -15,8 +15,34 @@
     text-decoration: none;
 }
 
-
 .main-container {
     margin-top: 1.5rem;
     margin-bottom: 2rem;
+}
+
+.hero-section {
+    height: 90vh;
+    background: linear-gradient(135deg, #0d1b2a, #1b263b, #3a0ca3);
+    color: white;
+}
+
+.hero-title {
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-line {
+    width: 120px;
+    height: 3px;
+    background-color: white;
+    margin-top: 20px;
+    border-radius: 2px;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    opacity: 0.85;
+    letter-spacing: 1px;
 }

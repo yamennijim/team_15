@@ -12,6 +12,33 @@ $isEdit = is_array($spalte) && isset($spalte['id']);
     <?= csrf_field() ?>
 
     <div class="mb-3">
+        <label class="form-label">Board</label>
+        <select
+                class="form-select <?= isset($error['boardsid']) ? 'is-invalid' : '' ?>"
+                name="boardsid"
+        >
+            <option value="">-- Bitte wählen --</option>
+
+            <?php foreach (($boards ?? []) as $b): ?>
+                <?php
+                $selected =
+                        (string)($spalte['boardsid'] ?? '') === (string)$b['id']
+                                ? 'selected' : '';
+                ?>
+                <option value="<?= esc($b['id']) ?>" <?= $selected ?>>
+                    <?= esc($b['board']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+
+        <?php if (isset($error['boardsid'])): ?>
+            <div class="invalid-feedback">
+                <?= $error['boardsid'] ?>
+            </div>
+        <?php endif; ?>
+    </div>
+
+    <div class="mb-3">
         <label class="form-label">Spalte</label>
         <input
                 class="form-control <?= isset($error['spalte']) ? 'is-invalid' : '' ?>"

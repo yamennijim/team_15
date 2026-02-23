@@ -12,8 +12,5 @@
 </footer>
 
 <script src="https://unpkg.com/jquery@3.7.1/dist/jquery.min.js"></script>
-
 <script src="https://unpkg.com/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dragula/3.7.3/dragula.min.js"></script>

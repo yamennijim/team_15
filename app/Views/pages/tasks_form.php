@@ -7,6 +7,40 @@
 
     <?= csrf_field() ?>
 
+    <input type="hidden" name="boardid"
+           value="<?= esc($boardid ?? ($_GET['boardid'] ?? '')) ?>">
+
+    <input type="hidden" name="spaltenid"
+           value="<?= esc($task['spaltenid'] ?? ($spaltenid ?? '')) ?>">
+
+    <div class="mb-3">
+        <label class="form-label">Person</label>
+
+        <select
+                class="form-select <?= isset($error['personenid']) ? 'is-invalid' : '' ?>"
+                name="personenid"
+        >
+            <option value="">-- Bitte wählen --</option>
+
+            <?php foreach (($personen ?? []) as $p): ?>
+                <?php
+                $selected =
+                        (string)($task['personenid'] ?? '') === (string)$p['id']
+                                ? 'selected' : '';
+                ?>
+                <option value="<?= esc($p['id']) ?>" <?= $selected ?>>
+                    <?= esc($p['name']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+
+        <?php if (isset($error['personenid'])): ?>
+            <div class="invalid-feedback">
+                <?= $error['personenid'] ?>
+            </div>
+        <?php endif; ?>
+    </div>
+
     <div class="mb-3">
         <label class="form-label">Task</label>
         <input class="form-control" name="tasks"
@@ -32,7 +66,7 @@
         <?= $task ? 'Speichern' : 'Anlegen' ?>
     </button>
 
-    <a href="<?= site_url('tasks') ?>" class="btn btn-secondary">
+    <a href="<?= site_url('tasks?boardid=' . esc($boardid ?? ($_GET['boardid'] ?? ''))) ?>" class="btn btn-secondary">
         Abbrechen
     </a>
 </form>

@@ -20,13 +20,12 @@ class Home extends BaseController
                 break;
             case 'tasks':
             default:
-                $bodyView = 'startseite';
+                $bodyView = 'templates/startseite';
         }
 
         echo view('templates/header');
-        echo view('templates/menu');
+        echo view('templates/navbar');
         echo view($bodyView);
         echo view('templates/footer');
     }
 }
-
